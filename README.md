@@ -1,5 +1,7 @@
 # Claude Code skills
 
+[![Claude Code ready](https://img.shields.io/badge/Claude%20Code-ready-F0B43C?labelColor=1A2233)](#claude-code-ready)
+
 Free, practical [Claude Code](https://docs.claude.com/en/docs/claude-code) skills for jobs that come up again and again: Shopify app work, code review, prompts and evals, marketing copy, SEO and studying.
 
 Each skill is a folder with a `SKILL.md`. Claude Code reads only the short description until the skill is needed, so installing many skills costs almost nothing in context.
@@ -99,6 +101,15 @@ Ask for the job in plain words ("audit this page for SEO", "review this webhook 
 | [`project-explainer`](skills/students/project-explainer/SKILL.md) | Use when a student needs to understand a codebase, often their own final-year or team project, before a viva, demo, code review or job interview. |
 | [`socratic-tutor`](skills/students/socratic-tutor/SKILL.md) | Use when a student wants to learn how to solve a problem rather than get the answer, for example "help me understand", "don't give me the answer", "tutor me", or homework and practice problems in coding or maths. |
 | [`study-notes`](skills/students/study-notes/SKILL.md) | Use when the user shares lecture notes, a PDF chapter, slides or a transcript and asks for study notes, a summary, revision material or flashcards. |
+
+## Claude Code ready
+
+Want to add or improve a skill? Open the repo in Claude Code and ask in plain words: "add a skill that turns meeting notes into tickets", "review the seo-page-audit skill", "cut a release". Everything Claude needs is in the repo:
+
+- `CLAUDE.md`: the commands, where things live and the rules every skill follows.
+- Skills: `add-skill` (write and test a new skill) and `release` (versions, tag, notes).
+- Agent: `skill-reviewer` checks a skill against the rules.
+- Hooks: block dangerous commands and secret leaks, protect `.env` and lock files, and run `scripts/validate.py` after every edit.
 
 ## Contributing
 
