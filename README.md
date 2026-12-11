@@ -28,7 +28,7 @@ Inside Claude Code, add the marketplace once, then install the groups you want:
 
 From a terminal: `claude plugin marketplace add sonuyadav51/claude-code-skills` then `claude plugin install seo-skills@sonuyadav`.
 
-Skills cost almost nothing until they are used. Only each skill's short description is loaded, so a whole group adds about 150 to 250 tokens to a session. The full instructions load when the skill runs.
+Skills cost almost nothing until they are used. Only each skill's short description is loaded, so a whole group adds about 170 to 360 tokens to a session. The full instructions load when the skill runs.
 
 ### Or copy single skills
 
