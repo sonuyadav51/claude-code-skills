@@ -1,0 +1,73 @@
+{
+  "name": "sonuyadav",
+  "owner": {
+    "name": "Sonu Yadav",
+    "url": "https://sonuyadav.in"
+  },
+  "metadata": {
+    "description": "Free Claude Code skills for Shopify developers, software developers, AI engineers, marketers, SEO and students.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "shopify-dev-skills",
+      "source": "./skills/shopify",
+      "description": "Shopify app development: App Store review checks, webhook handlers, Admin GraphQL and storefront features.",
+      "version": "0.1.0",
+      "category": "shopify",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "dev-skills",
+      "source": "./skills/developers",
+      "description": "Everyday developer jobs: code review, safe database migrations and release notes.",
+      "version": "0.1.0",
+      "category": "developers",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "ai-engineering-skills",
+      "source": "./skills/ai-engineering",
+      "description": "AI engineering: prompt reviews, eval sets for agents, MCP tool design and CLAUDE.md tune-ups.",
+      "version": "0.1.0",
+      "category": "ai-engineering",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "marketing-skills",
+      "source": "./skills/marketing",
+      "description": "Marketing: product descriptions, inbox-friendly emails, content repurposing and customer reply drafts.",
+      "version": "0.1.0",
+      "category": "marketing",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "seo-skills",
+      "source": "./skills/seo",
+      "description": "SEO: page audits, article briefs and schema markup.",
+      "version": "0.1.0",
+      "category": "seo",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "student-skills",
+      "source": "./skills/students",
+      "description": "Students: study notes with flashcards, a Socratic tutor and project explainers for vivas and interviews.",
+      "version": "0.1.0",
+      "category": "students",
+      "skills": [
+        "."
+      ]
+    }
+  ]
+}

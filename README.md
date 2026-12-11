@@ -8,6 +8,30 @@ Browse them with examples on [sonuyadav.in/skills](https://sonuyadav.in/skills/)
 
 ## Install
 
+### As plugins (recommended)
+
+Inside Claude Code, add the marketplace once, then install the groups you want:
+
+```
+/plugin marketplace add sonuyadav51/claude-code-skills
+/plugin install shopify-dev-skills@sonuyadav
+```
+
+| Plugin | Skills | For |
+|---|---|---|
+| `shopify-dev-skills` | 4 | Shopify app developers |
+| `dev-skills` | 3 | Software developers |
+| `ai-engineering-skills` | 4 | AI engineers |
+| `marketing-skills` | 4 | Marketers |
+| `seo-skills` | 3 | SEO |
+| `student-skills` | 3 | Students |
+
+From a terminal: `claude plugin marketplace add sonuyadav51/claude-code-skills` then `claude plugin install seo-skills@sonuyadav`.
+
+Skills cost almost nothing until they are used. Only each skill's short description is loaded, so a whole group adds about 150 to 250 tokens to a session. The full instructions load when the skill runs.
+
+### Or copy single skills
+
 ```bash
 git clone https://github.com/sonuyadav51/claude-code-skills.git
 
@@ -18,7 +42,9 @@ cp -r claude-code-skills/skills/seo/seo-page-audit ~/.claude/skills/
 cp -r claude-code-skills/skills/seo/seo-page-audit your-project/.claude/skills/
 ```
 
-Then ask for the job in plain words ("audit this page for SEO") or run the skill by name: `/seo-page-audit`.
+### Use them
+
+Ask for the job in plain words ("audit this page for SEO", "review this webhook handler") and Claude Code picks the right skill from its description.
 
 ## Skills
 
@@ -76,6 +102,8 @@ Then ask for the job in plain words ("audit this page for SEO") or run the skill
 ## Contributing
 
 Issues and pull requests are welcome: a fix, a better example, or a new skill. A good skill has a description that says when to use it, numbered steps with checks, an exact output format and one realistic example.
+
+Before opening a pull request, run `python3 scripts/validate.py`. CI runs the same check.
 
 ## License
 
