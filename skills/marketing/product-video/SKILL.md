@@ -1,0 +1,63 @@
+---
+name: product-video
+description: Use when the user wants a video made in code - a product or personal intro video, a 30-second reel for Instagram, YouTube Shorts or TikTok, an explainer, a how-to guide with a voice-over, or a launch teaser. Plans the script and scenes, builds them as motion graphics in Remotion (React), adds a free local voice-over (Kokoro) and music, renders, then checks still frames before calling it done.
+---
+# Product video
+
+Make short, sharp videos in code: motion graphics built with Remotion (React components rendered to MP4), an optional voice-over made on your own machine with Kokoro (free, no account), and royalty-free music. The agent writes the script, builds the scenes, renders, and checks its own frames. Everything is editable code, so changes are quick and the result is the same every time.
+
+## Before you start (prerequisites)
+
+| Need | For | Check |
+|---|---|---|
+| Node.js 20 or newer | Remotion | `node -v` |
+| Remotion 4 (`remotion`, `@remotion/cli`, `@remotion/google-fonts`, `react`, `react-dom`) | Building and rendering | Installed in step 3 |
+| FFmpeg | Contact sheets and the final encode | `ffmpeg -version` (Remotion also bundles one: `npx remotion ffmpeg`) |
+| Python 3.10+, `espeak-ng`, Kokoro | Voice-over only | See `references/voice-and-music.md` |
+| Music file (MP3 or WAV) the user has the right to use | Music | Ask the user, or see the licence notes |
+
+Remotion licence: free for individuals and for companies with up to 3 people. Bigger companies need a paid Remotion company licence. Tell the user this once, before building, if they are a company.
+
+## Steps
+
+1. **Get the brief.** Ask only for what is missing:
+   - The video type: intro, reel, explainer, how-to or teaser (see `references/recipes.md` for each).
+   - Where it will be posted. That sets the shape: 16:9 (1920x1080) for YouTube and websites, 9:16 (1080x1920) for Reels, Shorts and TikTok, 1:1 (1080x1080) for LinkedIn and X feeds.
+   - Length. Default: reel 30 s, intro 60 to 80 s, explainer 45 to 60 s, how-to 60 to 90 s.
+   - Voice-over or music with on-screen text. Default: voice for explainers and how-tos, music and text for intros and reels (a synthetic voice saying "Hi, I'm ..." feels wrong).
+   - Brand: 4 to 6 colours, one or two fonts, a logo or mark, photos or screenshots. Read them from the user's site or CSS if they have one.
+   - Facts: every number, name and claim that will appear. Never invent stats, quotes, customer names or results. If a fact is missing, ask or leave it out.
+2. **Write the script and scene list** before any code. One row per scene: time, what is on screen (max about 8 words of big text), what the voice says (if any), and the motion. Show it to the user if they want to approve it. Keep one idea per scene and change scene every 3 to 7 seconds (2 to 4 for reels).
+3. **Set up the project.** In an empty folder: `npm init -y && npm i remotion @remotion/cli @remotion/google-fonts react react-dom`. Copy `starter/` from this skill into `src/` (it has `ui.tsx` with the building blocks, `Root.tsx` and `index.ts`). Put images, music and voice files in `public/` and load them with `staticFile()`.
+4. **Make the voice-over first** (if there is one), because the voice sets the timing. Write one line per scene, spell out what text-to-speech misreads (AI as "A.I.", CLI as "C L I", file names like ".env" as "dot env", URLs as "example dot com slash docs"), then run `scripts/say.py` once per line and `scripts/timing.py` to get `timing.json`. Captions use the written form, not the spelled-out form. Details in `references/voice-and-music.md`.
+5. **Build the scenes.** One React component per scene, placed with `<Sequence from durationInFrames>`. For voiced videos, compute each scene's start from `timing.json` (line length plus a short breath), so scenes always match the voice. For music-only videos, put scene changes on the music's hits and bar lines. Use the building blocks and patterns in `references/remotion-patterns.md`. Rules:
+   - Text big enough to read on a phone: at least 40 px body and 90 px headlines at 1080 wide.
+   - Reels: keep text between y 260 and y 1560, because the app's buttons and captions cover the rest.
+   - One focal thing per scene. Motion that shows what changed (a step lighting up, a number counting, a line typing), not motion for decoration.
+   - Add on-screen captions to voiced videos. Most people watch muted.
+   - Use only real UI text in mock screens and terminals. Read the real command output or message from the project instead of making it up.
+6. **Check stills before the full render.** Render a few frames with `npx remotion still <Id> out/f.png --frame=<n>` and build a contact sheet with `scripts/contact-sheet.sh`. Look at every scene: text cut off or wrapping badly, overlaps, contrast, typos, anything outside the safe area, a default serif font where the brand font should be (fonts must be set on every element that sits outside your background component).
+7. **Render.** `npx remotion render <Id> out/<name>.mp4 --crf=18`. Then run `scripts/finish.sh out/<name>.mp4` for the upload file: loudness set to -14 LUFS (what YouTube and Instagram expect), fast start for the web, and a poster frame.
+8. **Review the render.** Run the `video-reviewer` agent if it is installed, or do the same checks yourself: a contact sheet of the finished file, the duration, the loudness and the scene list against the script. Fix and re-render until clean.
+9. **Hand over** in the output shape below. Never upload or publish anything without the user's OK.
+
+## Output
+
+```
+Video: out/<name>-final.mp4  (<width>x<height>, <seconds> s, -14 LUFS)
+Poster: out/<name>-poster.jpg
+Script: <scene list with times>
+Music: <track, artist, licence> (credit line if the licence needs one)
+Voice: Kokoro <voice>, or none
+Title and description ideas: <2 titles, 1 description, 5 tags>
+Checked: <what you looked at, and anything the user should check by eye or ear>
+```
+
+## Notes and pitfalls
+
+- Remotion renders each frame in a browser. Anything random or time based must come from the frame number, never `Math.random()` or `Date.now()`, or frames flicker.
+- Hooks inside `.map()` are fine only when the list never changes length between frames.
+- `npx remotion still` bundles the project each time. For many stills, render once and pull frames from the MP4 with FFmpeg (`scripts/contact-sheet.sh` does this).
+- A music cut sounds clean only where the bars match. Cut on a bar line, or fade over 0.5 s.
+- Keep music about 18 dB under the voice (volume around 0.1 to 0.15 with a normal Kokoro level).
+- You cannot hear the result. Say so in the hand-over and ask the user to listen to the voice, the music cut and the ending.
