@@ -35,6 +35,19 @@ Everything is a function of the frame number (`useCurrentFrame()`). Inside a `<S
 | `useRamp(a, b)` | A smooth 0 to 1 between two frames. |
 | `useOut(end)` | Fades a scene out over its last frames. |
 
+## More blocks in starter/kit.tsx (one set per look, see styles.md)
+
+| Block | Look |
+|---|---|
+| `DrawPath`, `Node`, `Pulse` | Diagram: arrows that draw, boxes that pop, a dot that travels |
+| `Phone`, `Chat` | Chat: a phone with messages, typing dots and product cards |
+| `BarChart`, `LineChart` | Data story |
+| `CodeBlock` | Terminal and code: line numbers, added, removed and highlighted lines |
+| `Cursor`, `Ring` | Walkthrough: a cursor that glides and clicks, a ring that draws around a target |
+| `KenBurns`, `LowerThird` | Editorial: slow photo push-in, name and topic labels |
+| `Slam`, `Karaoke` | Kinetic type: one huge phrase per beat, words lighting up with the voice |
+| `LightSweep` | Launch: a light sweep across the name |
+
 ## Timing a voiced video from timing.json
 
 ```tsx
