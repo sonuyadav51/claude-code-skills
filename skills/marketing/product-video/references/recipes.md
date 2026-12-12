@@ -50,7 +50,7 @@ Write each voice line to fit its scene: about 2.5 words per second. Music very l
 5. The other way to do it (for example, without the main tool).
 6. URL card.
 
-If the user has a screen recording, use it with `<OffthreadVideo>` and the same zoom, instead of a mock terminal.
+If the user has a screen recording, build the video from it instead of a mock screen: see `screen-recording.md` (cutting bad takes, zooms on clicks, blur boxes, step badges, voice matched to steps).
 
 ## Launch teaser, 16:9 or 9:16, 15 to 20 s
 

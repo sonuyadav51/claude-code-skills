@@ -64,6 +64,14 @@ export const FRAMES = t + 45;
 
 Change a line, run `say.py` and `timing.py` again, and every scene moves with it.
 
+Inside a scene, tie animations to the cue points (see `voice-and-music.md`):
+
+```tsx
+// frame, from the start of line i's scene, where part j of line i is spoken (3 frames early)
+const cue = (i: number, j: number) => Math.round((timing[i].cues[j] ?? 0) * 30) - 3;
+<Node label="Tools" at={cue(2, 2)} />
+```
+
 ## Motion that reads well
 
 - Springs (`damping` 12 to 18) for things arriving. Ease-in-out for camera moves.

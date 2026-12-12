@@ -20,7 +20,18 @@ Make one file per line (the voice is the same every time, so lines join cleanly)
 .venv/bin/python scripts/say.py "Open Claude Code in your project." public/vo/l1.wav --voice am_michael --speed 1.05 --models path/to/models
 ```
 
-Voices that sound good: `am_michael` (male, calm), `af_heart` (female, warm), `bm_george` (male, British), `af_bella`. Speed 1.0 to 1.1.
+Voices that sound good: `am_michael` (male, calm), `af_heart` (female, warm), `bm_george` (male, British), `af_bella`. Speed 1.0 to 1.1. The accent follows the voice: names starting with `a` are American English, `b` British English; `--lang en-us` or `--lang en-gb` overrides it.
+
+### Cue points: keep the picture on the words
+
+Put `|` in a line where something should appear on screen. Each part is spoken separately and joined with a short breath, and `say.py` writes the start of every part to `l1.wav.json`:
+
+```
+.venv/bin/python scripts/say.py "A language model, | in a loop, | with tools it can call." public/vo/l3.wav
+# public/vo/l3.wav: 3.61s, 3 cue(s), en-us   ->  cues [0.0, 1.30, 2.27]
+```
+
+`timing.py` copies the cues into `timing.json`. In a scene, start the animation for part j of line i at `Math.round(cues[j] * 30) - 3` frames (3 frames early reads as in time). Never guess frame numbers for things the voice names.
 
 Then write the timing file the video reads:
 
