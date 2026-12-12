@@ -87,6 +87,12 @@ Ask for the job in plain words ("audit this page for SEO", "review this webhook 
 | [`inbox-friendly-email`](skills/marketing/inbox-friendly-email/SKILL.md) | Use when the user asks to write a marketing, newsletter, product update, onboarding or other lifecycle email and wants it to read like a real person wrote it and land in the inbox rather than spam or promotions. |
 | [`product-description-writer`](skills/marketing/product-description-writer/SKILL.md) | Use when the user asks to write, rewrite or improve e-commerce product descriptions, product page copy, or SEO titles and meta descriptions for products, starting from product data such as specs, materials, sizing or a supplier sheet. |
 
+### Video
+
+| Skill | Use it when |
+|---|---|
+| [`product-video`](skills/marketing/product-video/SKILL.md) | Use when you want a video made in code: an intro, a 30-second reel, an explainer, a how-to with a voice-over, a product ad or a launch teaser. It asks about the purpose, audience and platform, picks one of eight looks, and checks every scene before it is done. Installs with `marketing-skills`. See videos made with it on [YouTube](https://www.youtube.com/@Sonukyadav51). |
+
 ### SEO
 
 | Skill | Use it when |
