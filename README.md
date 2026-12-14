@@ -72,6 +72,7 @@ Ask for the job in plain words ("audit this page for SEO", "review this webhook 
 | Skill | Use it when |
 |---|---|
 | [`agent-eval-set`](skills/ai-engineering/agent-eval-set/SKILL.md) | Use when the user wants to test, benchmark or regression-check an AI agent, chatbot or RAG system and needs an evaluation set built from their real data (docs, product catalog, tickets, knowledge base). |
+| [`model-swap-check`](skills/ai-engineering/model-swap-check/SKILL.md) | Use when the user is switching an AI feature, agent or chatbot to a different LLM and wants to know what will change before it reaches users. |
 | [`claude-md-tuneup`](skills/ai-engineering/claude-md-tuneup/SKILL.md) | Use when the user asks to audit, trim, clean up or improve a CLAUDE.md file (project, nested folder or user-level ~/.claude/CLAUDE.md), or says Claude ignores their rules or that context fills up fast. |
 | [`mcp-tool-design`](skills/ai-engineering/mcp-tool-design/SKILL.md) | Use when the user is designing, building or reviewing tools for an MCP server (or any LLM tool or function-calling API), for example "design the tools for my MCP server" or "review these tool definitions". |
 | [`prompt-review`](skills/ai-engineering/prompt-review/SKILL.md) | Use when the user asks to review, improve, debug or tighten a system prompt, agent prompt or prompt template for an LLM app. |
